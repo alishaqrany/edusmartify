@@ -135,8 +135,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     errorText: authState.validationErrors['email']?.firstOrNull,
                   ),
                   validator: (v) {
-                    if (v == null || v.isEmpty)
+                    if (v == null || v.isEmpty) {
                       return 'البريد الإلكتروني مطلوب';
+                    }
                     if (!v.contains('@')) return 'بريد إلكتروني غير صحيح';
                     return null;
                   },
@@ -156,7 +157,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 const SizedBox(height: 16),
 
                 DropdownButtonFormField<String>(
-                  value: _selectedRole,
+                  initialValue: _selectedRole,
                   decoration: const InputDecoration(
                     labelText: 'نوع الحساب',
                     prefixIcon: Icon(Icons.badge_outlined),
@@ -216,8 +217,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     ),
                   ),
                   validator: (v) {
-                    if (v != _passwordController.text)
+                    if (v != _passwordController.text) {
                       return 'كلمتا المرور غير متطابقتين';
+                    }
                     return null;
                   },
                 ),

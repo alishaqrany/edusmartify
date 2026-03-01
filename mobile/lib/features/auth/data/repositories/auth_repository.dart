@@ -88,10 +88,10 @@ class AuthRepository {
     await _apiClient.dio.put(
       '/profile',
       data: {
-        if (firstName != null) 'first_name': firstName,
-        if (lastName != null) 'last_name': lastName,
-        if (phone != null) 'phone': phone,
-        if (bio != null) 'bio': bio,
+        'first_name': ?firstName,
+        'last_name': ?lastName,
+        'phone': ?phone,
+        'bio': ?bio,
       },
     );
   }
