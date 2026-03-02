@@ -125,6 +125,42 @@ class User extends Authenticatable implements FilamentUser
         return $this->hasMany(ParentStudent::class, 'parent_id');
     }
 
+    /**
+     * Courses created by this user.
+     */
+    public function createdCourses(): HasMany
+    {
+        return $this->hasMany(Course::class, 'created_by');
+    }
+
+    /**
+     * Courses where this user is a teacher.
+     */
+    public function teachingCourses(): BelongsToMany
+    {
+        return $this->belongsToMany(Course::class, 'course_teachers')
+            ->withPivot('role')
+            ->withTimestamps();
+    }
+
+    /**
+     * Courses where this user is enrolled as student.
+     */
+    public function enrolledCourses(): BelongsToMany
+    {
+        return $this->belongsToMany(Course::class, 'enrollments')
+            ->withPivot('status', 'enrolled_at', 'progress_percentage', 'enrollment_method')
+            ->withTimestamps();
+    }
+
+    /**
+     * Enrollment records for this user.
+     */
+    public function enrollments(): HasMany
+    {
+        return $this->hasMany(Enrollment::class);
+    }
+
     // ─────────────────────────────────────────────
     // Scopes
     // ─────────────────────────────────────────────

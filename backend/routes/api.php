@@ -1,8 +1,13 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\CourseController;
+use App\Http\Controllers\Api\EnrollmentController;
+use App\Http\Controllers\Api\GroupController;
 use App\Http\Controllers\Api\ParentController;
 use App\Http\Controllers\Api\ProfileController;
+use App\Http\Controllers\Api\SectionController;
 use App\Http\Controllers\Api\UserController;
 use App\Support\ApiResponse;
 use Illuminate\Support\Facades\Route;
